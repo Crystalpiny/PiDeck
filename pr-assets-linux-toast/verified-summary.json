@@ -1,0 +1,448 @@
+{
+  "allPassed": true,
+  "scenarioCount": 11,
+  "passedCount": 11,
+  "leftoverSidecarsAfterAllRuns": 0,
+  "leftoverElectronAfterAllRuns": 0,
+  "scenarios": {
+    "base-slow": {
+      "scenario": "base-slow",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "timelineConsistent": true,
+        "fourNativeShowsEachOver3_4s": true,
+        "mainThreadFrozen10_5s": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": [
+          3523,
+          3503,
+          3504,
+          3504
+        ],
+        "nativeShowCallsCount": 0,
+        "warnings": [],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": null,
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": []
+      },
+      "rawTimelineCheck": {
+        "consistentWithSummary": true,
+        "samples": 197,
+        "expectedSamples": 761,
+        "maxTickGapMs": 10537.0,
+        "p50GapMs": 25.29,
+        "p99GapMs": 3548.62,
+        "gapsOver100ms": 2,
+        "stallWindows": [
+          {
+            "startMs": 179,
+            "endMs": 3728,
+            "durationMs": 3549
+          },
+          {
+            "startMs": 3728,
+            "endMs": 14265,
+            "durationMs": 10537
+          }
+        ],
+        "mainThreadActiveRatioPct": 25.9
+      },
+      "passed": true
+    },
+    "fixed-slow": {
+      "scenario": "fixed-slow",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "timelineConsistent": true,
+        "zeroNativeShowCalls": true,
+        "noMainThreadFreeze": true,
+        "sidecarAliveDuringFlightAndCleanedOnCooldown": true,
+        "lateRepliesNoDoubleFailure": true,
+        "noFallbackUsed": true,
+        "noRuntimeError": true,
+        "nativeShowZero": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": [],
+        "nativeShowCallsCount": 0,
+        "warnings": [
+          {
+            "scope": "agent",
+            "message": "Session notification failed to show",
+            "error": "dbus-call-timeout",
+            "atMs": 2503
+          },
+          {
+            "scope": "agent",
+            "message": "Ask notification failed to show",
+            "error": "dbus-call-timeout",
+            "atMs": 2517
+          },
+          {
+            "scope": "agent",
+            "message": "Ask notification failed to show",
+            "error": "dbus-call-timeout",
+            "atMs": 2717
+          },
+          {
+            "scope": "agent",
+            "message": "Ask notification failed to show",
+            "error": "linux toast cooling down",
+            "atMs": 2717
+          }
+        ],
+        "daemonHistoryCount": 4,
+        "cooldownCheck": {
+          "failed": {
+            "err": "linux toast host cooling down",
+            "ms": 0.0949849999997241
+          },
+          "fallbackCalls": 0,
+          "daemonCountAfter": 4
+        },
+        "failures": null,
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": []
+      },
+      "rawTimelineCheck": {
+        "consistentWithSummary": true,
+        "samples": 649,
+        "expectedSamples": 660,
+        "maxTickGapMs": 66.8,
+        "p50GapMs": 25.26,
+        "p99GapMs": 26.85,
+        "gapsOver100ms": 0,
+        "stallWindows": [],
+        "mainThreadActiveRatioPct": 98.3
+      },
+      "passed": true
+    },
+    "base-blackhole": {
+      "scenario": "base-blackhole",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "timelineConsistent": true,
+        "singleNativeShowBlocks25s": true,
+        "mainThreadFrozen25s": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": [
+          25040
+        ],
+        "nativeShowCallsCount": 0,
+        "warnings": [
+          {
+            "scope": "agent",
+            "message": "Session notification failed to show",
+            "error": "",
+            "atMs": 25251
+          }
+        ],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": null,
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": []
+      },
+      "rawTimelineCheck": {
+        "consistentWithSummary": true,
+        "samples": 136,
+        "expectedSamples": 1140,
+        "maxTickGapMs": 25066.0,
+        "p50GapMs": 25.29,
+        "p99GapMs": 27.16,
+        "gapsOver100ms": 1,
+        "stallWindows": [
+          {
+            "startMs": 183,
+            "endMs": 25249,
+            "durationMs": 25066
+          }
+        ],
+        "mainThreadActiveRatioPct": 11.9
+      },
+      "passed": true
+    },
+    "fixed-blackhole": {
+      "scenario": "fixed-blackhole",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "timelineConsistent": true,
+        "zeroNativeShowCalls": true,
+        "timedOutViaOnFailed": true,
+        "noMainThreadFreeze": true,
+        "sidecarSurvivesSingleTimeout": true,
+        "noRuntimeError": true,
+        "nativeShowZero": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": [],
+        "nativeShowCallsCount": 0,
+        "warnings": [
+          {
+            "scope": "agent",
+            "message": "Session notification failed to show",
+            "error": "dbus-call-timeout",
+            "atMs": 2540
+          }
+        ],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": null,
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": []
+      },
+      "rawTimelineCheck": {
+        "consistentWithSummary": true,
+        "samples": 195,
+        "expectedSamples": 200,
+        "maxTickGapMs": 62.8,
+        "p50GapMs": 25.29,
+        "p99GapMs": 34.15,
+        "gapsOver100ms": 0,
+        "stallWindows": [],
+        "mainThreadActiveRatioPct": 97.5
+      },
+      "passed": true
+    },
+    "fixed-normal": {
+      "scenario": "fixed-normal",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "appNameAndBodies": true,
+        "actionButtonsPresent": true,
+        "hintsWellFormed": true,
+        "clickActivatesSessionOnceAndOrder": true,
+        "nonDefaultActionCleansWithoutNavigating": true,
+        "closeCleansClickHandler": true,
+        "zeroNativeShowAndFallback": true,
+        "noRuntimeError": true,
+        "nativeShowZero": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": null,
+        "nativeShowCallsCount": 0,
+        "warnings": [],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": null,
+        "notifyCount": 4,
+        "notifyRecords": [
+          {
+            "app_name": "PiDeck",
+            "summary": "PiDeck",
+            "body": "任务已完成：构建与测试",
+            "actions": [
+              "default",
+              "打开"
+            ],
+            "hints": {
+              "desktop-entry": "PiDeck",
+              "sender-pid": 2628
+            },
+            "hintTypes": {
+              "desktop-entry": "s",
+              "sender-pid": "x"
+            }
+          }
+        ],
+        "queueTargets": [
+          "session-A"
+        ]
+      },
+      "passed": true
+    },
+    "fixed-no-libnotify": {
+      "scenario": "fixed-no-libnotify",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "worksWithoutLibnotify": true,
+        "noRuntimeError": true,
+        "nativeShowZero": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": null,
+        "nativeShowCallsCount": 0,
+        "warnings": [],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": null,
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": [
+          "session-nolib"
+        ]
+      },
+      "passed": true
+    },
+    "fixed-service-restart": {
+      "scenario": "fixed-service-restart",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "clickFromNewDaemonOwnerRouted": true,
+        "zeroNativeShow": true,
+        "noRuntimeError": true,
+        "nativeShowZero": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": null,
+        "nativeShowCallsCount": 0,
+        "warnings": [],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": null,
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": [
+          "session-restart-B"
+        ]
+      },
+      "passed": true
+    },
+    "fixed-sidecar-kill": {
+      "scenario": "fixed-sidecar-kill",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "sidecarRespawnedWithNewPid": true,
+        "clickWorksAfterRespawn": true,
+        "zeroNativeShow": true,
+        "noRuntimeError": true,
+        "nativeShowZero": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": null,
+        "nativeShowCallsCount": 0,
+        "warnings": [],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": null,
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": [
+          "session-kill-B"
+        ]
+      },
+      "passed": true
+    },
+    "fixed-no-service": {
+      "scenario": "fixed-no-service",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "timelineConsistent": true,
+        "noFallbackAndNoNativeShow": true,
+        "allRequestsSettled": true,
+        "noMainThreadFreeze": true,
+        "noRuntimeError": true,
+        "nativeShowZero": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": null,
+        "nativeShowCallsCount": 0,
+        "warnings": [],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": [
+          {
+            "err": "org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files",
+            "atMs": 334
+          },
+          {
+            "err": "org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files",
+            "atMs": 335
+          },
+          {
+            "err": "org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Notifications was not provided by any .service files",
+            "atMs": 354
+          },
+          {
+            "err": "linux toast host cooling down",
+            "atMs": 503
+          }
+        ],
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": []
+      },
+      "rawTimelineCheck": {
+        "consistentWithSummary": true,
+        "samples": 121,
+        "expectedSamples": 125,
+        "maxTickGapMs": 94.1,
+        "p50GapMs": 25.23,
+        "p99GapMs": 29.84,
+        "gapsOver100ms": 0,
+        "stallWindows": [],
+        "mainThreadActiveRatioPct": 96.8
+      },
+      "passed": true
+    },
+    "fixed-no-bus": {
+      "scenario": "fixed-no-bus",
+      "electronVersion": "43.8.7",
+      "checks": {
+        "timelineConsistent": true,
+        "noFallbackAndNoNativeShow": true,
+        "allRequestsSettled": true,
+        "noMainThreadFreeze": true,
+        "noRuntimeError": true,
+        "nativeShowZero": true
+      },
+      "metrics": {
+        "nativeShowDurationsMs": null,
+        "nativeShowCallsCount": 0,
+        "warnings": [],
+        "daemonHistoryCount": null,
+        "cooldownCheck": null,
+        "failures": [
+          {
+            "err": "No session D-Bus address available",
+            "atMs": 318
+          },
+          {
+            "err": "No session D-Bus address available",
+            "atMs": 318
+          },
+          {
+            "err": "No session D-Bus address available",
+            "atMs": 689
+          }
+        ],
+        "notifyCount": 0,
+        "notifyRecords": [],
+        "queueTargets": []
+      },
+      "rawTimelineCheck": {
+        "consistentWithSummary": true,
+        "samples": 101,
+        "expectedSamples": 106,
+        "maxTickGapMs": 69.2,
+        "p50GapMs": 25.25,
+        "p99GapMs": 43.33,
+        "gapsOver100ms": 0,
+        "stallWindows": [],
+        "mainThreadActiveRatioPct": 95.3
+      },
+      "passed": true
+    },
+    "fixed-packaged-layout": {
+      "scenario": "fixed-packaged-layout",
+      "electronVersion": "43.8.7",
+      "electronExitCode": 0,
+      "checks": {
+        "packagedScriptPathResolvesToFlatExtraResource": true,
+        "notifyDeliveredWithBody": true,
+        "clickCallbackFired": true,
+        "noFailure": true
+      },
+      "passed": true,
+      "metrics": {}
+    }
+  }
+}
